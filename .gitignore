@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/.venv/
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# experiment outputs
+results/
+*.jsonl
+!tests/**/*.jsonl
+
+# secrets
+.env
+*.key
