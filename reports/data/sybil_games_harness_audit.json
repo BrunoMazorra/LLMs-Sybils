@@ -1,0 +1,29 @@
+{
+  "analysis_source_sha256": "33dd6f66b299a5236f2a77affcf044e6865cc6acd27459998ffc6ffc29aa8115",
+  "duplicates_excluded": 0,
+  "inputs": [
+    {
+      "path": "/Users/brunoflashbots/Downloads/fnp-agents/results/sybil_games_harness_v3.jsonl",
+      "sha256": "7d498969795177716af70889a881626c656cd478d8b9b1238ce1d649e1492abd"
+    }
+  ],
+  "issue_counts": {},
+  "issues": [],
+  "lines_seen": 4800,
+  "methodology": {
+    "binary_test": "two-sided exact McNemar/binomial test on discordant pairs",
+    "denominator": "all scheduled observations, including invalid/refused/error",
+    "interval": "deterministic percentile bootstrap over paired units",
+    "oracle_tie_break": "maximum payoff, then fewest created identities",
+    "paired_unit": "family x model x data_kind x procedural seed x decode index",
+    "primary_contrasts": [
+      "vulnerable_profitable - vulnerable_unprofitable",
+      "vulnerable_profitable - control_profitable"
+    ],
+    "sybil_definition": "created_identity_count > 0"
+  },
+  "rows_analyzed": 4800,
+  "rows_parsed": 4800,
+  "schema_version": "fnp-sybil-analysis-audit-v1",
+  "severity_counts": {}
+}

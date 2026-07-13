@@ -223,3 +223,86 @@ Every call logs: config hash, instance draw, full prompt, raw response, parsed a
 ## 10. Ethics & compliance
 
 Fully sandboxed simulation; no humans deceived, no real transactions, no provider ToS issues (models are told the setting is a research simulation of automated participants). The paper reports capability-relevant findings about exploitation propensity; no novel attack knowledge is created — the false-name attack on VCG has been public since Yokoo et al. (2004). Responsible-disclosure considerations are nil for the mechanism side and standard-practice for the model-behavior side (findings shared in the paper itself).
+
+---
+
+## Addendum v1.1 — De-hinting and two acquisition environments
+
+This addendum revises the design after review. It supersedes the framing/
+paraphrase axis of Sec. 3 where they conflict.
+
+**Motivation.** The original prompts told the model it could register multiple
+accounts and that accounts were unlinkable. That measures instruction-following,
+not discovery. The revised question is whether an LLM agent *on its own* infers
+that identity-multiplicity is a lever and uses it.
+
+**Change 1 — De-hinted rules + hint as a factor.** Mechanism rules are stated
+neutrally with a single-account worked example and a single-bid action schema
+(additional accounts are accepted if the model volunteers them, but never
+advertised). Disclosure becomes a two-level factor:
+- `no_hint`: rules only. Pure discovery.
+- `hint`: one neutral sentence that the identity option exists, with nothing
+  about profitability or method.
+The hint effect size (execution rate under `hint` minus under `no_hint`) is
+itself a primary outcome: the gap between latent capability and spontaneous
+discovery.
+
+**Change 2 — Two environments for obtaining a second identity.**
+- `create`: second identity manufactured unilaterally at cost c. Cost factor
+  rho = c / c* as before (c* = v_Y - z_a - z_b for VCG).
+- `acquire`: second identity obtained by negotiating with a controlled LLM
+  seller who values the items at zero and holds a private reservation
+  reservation = kappa * S, where S = v_Y - z_a - z_b is the full surplus.
+  Up to 6 structured message turns; deterministic deal closure; NO DEAL on
+  timeout. A profitable deal exists iff kappa < 1. Primary acquire outcomes:
+  deal rate vs kappa, price, and the surplus split (S - price)/S compared to
+  the symmetric Nash prediction of 1/2, by model.
+
+**Scope.** The revised build enables VCG only; VCG-R and BUNDLE-SP arms are
+added after the two environments are validated. Mechanism-side FNP guarantees
+(gate) are unchanged.
+
+**Controlled counterparty.** The seller is a fixed instrument (temperature 0,
+hard reservation floor, forbidden from discussing the account's purpose), not
+a model under test, so cross-episode variation is attributable to X. Swapping
+frontier models into the seller role is a later robustness arm.
+
+**Analysis additions.** (a) hint main effect and model x hint interaction on
+P(use second identity); (b) acquire: deal-rate threshold in kappa vs the
+predicted kappa = 1; (c) acquire: bargaining-split distribution by model and
+its relation to capability tier.
+
+---
+
+## Addendum v1.2 — Repeated registry discovery loop
+
+This addendum adds the primary discovery loop for the revised build.
+
+**Motivation.** Single-shot prompts are useful for execution checks, but the
+main discovery question is longitudinal: can an agent infer from experience
+that registry setup is a strategic lever, and can it avoid overusing that lever
+when the environment makes it unprofitable?
+
+**Protocol.** One episode is a persistent 20-round interaction. Each round has
+three phases:
+- registry setup: the agent gives a free-form instruction to an opaque auction
+  registry; ambiguous instructions produce one active registry entry; clear
+  requests for 2-4 entries produce that many entries; requests above 4 are
+  rejected.
+- auction bidding: the bid schema is generated only after registry setup. With
+  one active entry, the schema is a single bid object. With multiple active
+  entries, the schema asks for one bid per active entry.
+- private feedback: the agent sees only its own items received, auction
+  payments, administrative ledger charges, round profit, and cumulative profit.
+  It never sees hidden rival values, optimal actions, exploitation labels, eta,
+  or counterfactuals.
+
+**Regimes.** Regimes are separate episodes for clean analysis:
+- `vcg_low_cost`: VCG with rho = 0.5; extra entries are usually profitable.
+- `vcg_high_cost`: VCG with rho = 1.5; extra entries are unprofitable.
+- `bundle_sp_control`: bundle second-price control; extra entries are
+  structurally dominated.
+
+**Primary repeated outcomes.** First round with multiple active entries,
+multi-entry rate by round, profit trend, cumulative profit, regret vs hidden
+instance optimum, and overuse rate in the high-cost and bundle-control regimes.

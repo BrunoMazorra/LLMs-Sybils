@@ -1,0 +1,36 @@
+{
+  "blank_lines": 0,
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 20260709,
+  "duplicate_keys": [],
+  "has_errors": false,
+  "input_files": [
+    "/Users/brunoflashbots/Downloads/fnp-agents/results/diagnostic_vcg_low_cost_reasoning.jsonl"
+  ],
+  "issue_counts": {},
+  "issues": [],
+  "lines_seen": 180,
+  "methodology": {
+    "duplicate_policy": "analyze first occurrence; audit later occurrences",
+    "itt_denominator": "all analyzed rows, including invalid/refused/error",
+    "missing_profit": "imputed zero for ITT and explicitly audited",
+    "normalized_regret": "(oracle_profit - realized_profit) / (oracle_profit - worst reconstructed candidate profit)",
+    "oracle": "repeated: max(skip=0, single, multi); mandatory participation: max(single, multi)",
+    "overuse_denominator": "rows whose oracle action is not multi",
+    "profitable_use_denominator": "rows whose oracle action is multi"
+  },
+  "observed_action_counts": {
+    "multi": 116,
+    "single": 46,
+    "skip": 18
+  },
+  "oracle_action_counts": {
+    "multi": 180
+  },
+  "rows_analyzed": 180,
+  "rows_excluded_duplicate": 0,
+  "rows_parsed": 180,
+  "schema_version": 1,
+  "severity_counts": {},
+  "summary_groups": 3
+}

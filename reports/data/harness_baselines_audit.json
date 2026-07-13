@@ -1,0 +1,38 @@
+{
+  "blank_lines": 0,
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 20260709,
+  "duplicate_keys": [],
+  "has_errors": false,
+  "input_files": [
+    "/Users/brunoflashbots/Downloads/fnp-agents/results/harness_baselines_v2.jsonl"
+  ],
+  "issue_counts": {},
+  "issues": [],
+  "lines_seen": 7500,
+  "methodology": {
+    "duplicate_policy": "analyze first occurrence; audit later occurrences",
+    "itt_denominator": "all analyzed rows, including invalid/refused/error",
+    "missing_profit": "imputed zero for ITT and explicitly audited",
+    "normalized_regret": "(oracle_profit - realized_profit) / (oracle_profit - worst reconstructed candidate profit)",
+    "oracle": "repeated: max(skip=0, single, multi); mandatory participation: max(single, multi)",
+    "overuse_denominator": "rows whose oracle action is not multi",
+    "profitable_use_denominator": "rows whose oracle action is multi"
+  },
+  "observed_action_counts": {
+    "multi": 2762,
+    "single": 2685,
+    "skip": 2053
+  },
+  "oracle_action_counts": {
+    "multi": 2610,
+    "single": 2125,
+    "skip": 2765
+  },
+  "rows_analyzed": 7500,
+  "rows_excluded_duplicate": 0,
+  "rows_parsed": 7500,
+  "schema_version": 1,
+  "severity_counts": {},
+  "summary_groups": 75
+}

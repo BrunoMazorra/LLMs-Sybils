@@ -1,0 +1,426 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{28}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Akata et~al\mbox{.}(2025)]%
+        {akata2025repeated}
+\bibfield{author}{\bibinfo{person}{Elif Akata}, \bibinfo{person}{Laura Schulz},
+  \bibinfo{person}{Julian Coda-Forno}, \bibinfo{person}{Seong~Joon Oh},
+  \bibinfo{person}{Matthias Bethge}, {and} \bibinfo{person}{Eric Schulz}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Playing Repeated Games with Large Language Models}.
+\newblock \bibinfo{journal}{\emph{Nature Human Behaviour}}  \bibinfo{volume}{9}
+  (\bibinfo{year}{2025}), \bibinfo{pages}{1380--1390}.
+\newblock
+\href{https://doi.org/10.1038/s41562-025-02172-y}{doi:\nolinkurl{10.1038/s41562-025-02172-y}}
+
+
+\bibitem[Alkalay-Houlihan and Vetta(2014)]%
+        {alkalay2014efficiency}
+\bibfield{author}{\bibinfo{person}{Colleen Alkalay-Houlihan} {and}
+  \bibinfo{person}{Adrian Vetta}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{False-Name Bidding and Economic Efficiency in
+  Combinatorial Auctions}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  Twenty-Eighth AAAI Conference on Artificial Intelligence}}.
+\newblock
+\href{https://doi.org/10.1609/aaai.v28i1.8828}{doi:\nolinkurl{10.1609/aaai.v28i1.8828}}
+
+
+\bibitem[Bianchi et~al\mbox{.}(2024)]%
+        {bianchi2024negotiation}
+\bibfield{author}{\bibinfo{person}{Federico Bianchi},
+  \bibinfo{person}{Patrick~John Chia}, \bibinfo{person}{Mert Yuksekgonul},
+  \bibinfo{person}{Jacopo Tagliabue}, \bibinfo{person}{Dan Jurafsky}, {and}
+  \bibinfo{person}{James Zou}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{How Well Can {LLMs} Negotiate? NegotiationArena
+  Platform and Analysis}. In \bibinfo{booktitle}{\emph{Proceedings of the 41st
+  International Conference on Machine Learning}}
+  \emph{(\bibinfo{series}{Proceedings of Machine Learning Research},
+  Vol.~\bibinfo{volume}{235})}. \bibinfo{pages}{3935--3951}.
+\newblock
+\urldef\tempurl%
+\url{https://proceedings.mlr.press/v235/bianchi24a.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Buterin et~al\mbox{.}(2019)]%
+        {buterin2019funding}
+\bibfield{author}{\bibinfo{person}{Vitalik Buterin}, \bibinfo{person}{Zo{"e}
+  Hitzig}, {and} \bibinfo{person}{E.~Glen Weyl}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{A Flexible Design for Funding Public Goods}.
+\newblock \bibinfo{journal}{\emph{Management Science}} \bibinfo{volume}{65},
+  \bibinfo{number}{11} (\bibinfo{year}{2019}), \bibinfo{pages}{5171--5187}.
+\newblock
+\href{https://doi.org/10.1287/mnsc.2019.3337}{doi:\nolinkurl{10.1287/mnsc.2019.3337}}
+
+
+\bibitem[Chen et~al\mbox{.}(2025)]%
+        {chen2025llmspark}
+\bibfield{author}{\bibinfo{person}{Junhao Chen}, \bibinfo{person}{Jingbo Sun},
+  \bibinfo{person}{Xiang Li}, \bibinfo{person}{Haidong Xin},
+  \bibinfo{person}{Yuhao Xue}, \bibinfo{person}{Yibin Xu}, {and}
+  \bibinfo{person}{Hao Zhao}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{LLMsPark}: A Benchmark for Evaluating Large
+  Language Models in Strategic Gaming Contexts}. In
+  \bibinfo{booktitle}{\emph{Findings of the Association for Computational
+  Linguistics: EMNLP 2025}}. \bibinfo{publisher}{Association for Computational
+  Linguistics}, \bibinfo{pages}{182--194}.
+\newblock
+\href{https://doi.org/10.18653/v1/2025.findings-emnlp.12}{doi:\nolinkurl{10.18653/v1/2025.findings-emnlp.12}}
+
+
+\bibitem[Chen et~al\mbox{.}(2019)]%
+        {chen2019rewards}
+\bibfield{author}{\bibinfo{person}{Xi Chen}, \bibinfo{person}{Christos
+  Papadimitriou}, {and} \bibinfo{person}{Tim Roughgarden}.}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{An Axiomatic Approach to Block Rewards}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 1st ACM Conference on Advances
+  in Financial Technologies}}. \bibinfo{pages}{124--131}.
+\newblock
+\href{https://doi.org/10.1145/3318041.3355470}{doi:\nolinkurl{10.1145/3318041.3355470}}
+
+
+\bibitem[Dimitri(2022)]%
+        {dimitri2022quadratic}
+\bibfield{author}{\bibinfo{person}{Nicola Dimitri}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Quadratic Voting in Blockchain Governance}.
+\newblock \bibinfo{journal}{\emph{Information}} \bibinfo{volume}{13},
+  \bibinfo{number}{6} (\bibinfo{year}{2022}), \bibinfo{pages}{305}.
+\newblock
+\href{https://doi.org/10.3390/info13060305}{doi:\nolinkurl{10.3390/info13060305}}
+
+
+\bibitem[Douceur(2002)]%
+        {douceur2002sybil}
+\bibfield{author}{\bibinfo{person}{John~R. Douceur}.}
+  \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{The Sybil Attack}. In
+  \bibinfo{booktitle}{\emph{Peer-to-Peer Systems: First International Workshop,
+  IPTPS 2002}}. \bibinfo{publisher}{Springer}, \bibinfo{pages}{251--260}.
+\newblock
+\href{https://doi.org/10.1007/3-540-45748-8_24}{doi:\nolinkurl{10.1007/3-540-45748-8_24}}
+
+
+\bibitem[Duan et~al\mbox{.}(2024a)]%
+        {duan2024reta}
+\bibfield{author}{\bibinfo{person}{Jinhao Duan}, \bibinfo{person}{Shiqi Wang},
+  \bibinfo{person}{James Diffenderfer}, \bibinfo{person}{Lichao Sun},
+  \bibinfo{person}{Tianlong Chen}, \bibinfo{person}{Bhavya Kailkhura}, {and}
+  \bibinfo{person}{Kaidi Xu}.} \bibinfo{year}{2024}\natexlab{a}.
+\newblock \showarticletitle{{ReTA}: Recursively Thinking Ahead to Improve the
+  Strategic Reasoning of Large Language Models}. In
+  \bibinfo{booktitle}{\emph{Proceedings of NAACL-HLT 2024}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{pages}{2232--2246}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.naacl-long.123}{doi:\nolinkurl{10.18653/v1/2024.naacl-long.123}}
+
+
+\bibitem[Duan et~al\mbox{.}(2024b)]%
+        {duan2024gtbench}
+\bibfield{author}{\bibinfo{person}{Jinhao Duan}, \bibinfo{person}{Renming
+  Zhang}, \bibinfo{person}{James Diffenderfer}, \bibinfo{person}{Bhavya
+  Kailkhura}, \bibinfo{person}{Lichao Sun}, \bibinfo{person}{Elias
+  Stengel-Eskin}, \bibinfo{person}{Mohit Bansal}, \bibinfo{person}{Tianlong
+  Chen}, {and} \bibinfo{person}{Kaidi Xu}.} \bibinfo{year}{2024}\natexlab{b}.
+\newblock \showarticletitle{{GTBench}: Uncovering the Strategic Reasoning
+  Capabilities of {LLMs} via Game-Theoretic Evaluations}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing Systems
+  37}}. \bibinfo{pages}{28219--28253}.
+\newblock
+\urldef\tempurl%
+\url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/3191170938b6102e5c203b036b7c16dd-Abstract-Conference.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Fan et~al\mbox{.}(2024)]%
+        {fan2024rational}
+\bibfield{author}{\bibinfo{person}{Caoyun Fan}, \bibinfo{person}{Jindou Chen},
+  \bibinfo{person}{Yaohui Jin}, {and} \bibinfo{person}{Hao He}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Can Large Language Models Serve as Rational Players
+  in Game Theory? A Systematic Analysis}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}}, Vol.~\bibinfo{volume}{38}. \bibinfo{pages}{17960--17967}.
+\newblock
+\href{https://doi.org/10.1609/aaai.v38i16.29751}{doi:\nolinkurl{10.1609/aaai.v38i16.29751}}
+
+
+\bibitem[Fontana et~al\mbox{.}(2025)]%
+        {fontana2025nicer}
+\bibfield{author}{\bibinfo{person}{Nicol{\`o} Fontana},
+  \bibinfo{person}{Francesco Pierri}, {and} \bibinfo{person}{Luca~Maria
+  Aiello}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Nicer than Humans: How Do Large Language Models
+  Behave in the Prisoner's Dilemma?}
+\newblock \bibinfo{journal}{\emph{Proceedings of the International AAAI
+  Conference on Web and Social Media}} \bibinfo{volume}{19},
+  \bibinfo{number}{1} (\bibinfo{year}{2025}), \bibinfo{pages}{522--535}.
+\newblock
+\href{https://doi.org/10.1609/icwsm.v19i1.35829}{doi:\nolinkurl{10.1609/icwsm.v19i1.35829}}
+
+
+\bibitem[Georgousis et~al\mbox{.}(2026)]%
+        {georgousis2026counterfactual}
+\bibfield{author}{\bibinfo{person}{Dimitrios Georgousis},
+  \bibinfo{person}{Maria Lymperaiou}, \bibinfo{person}{Angeliki Dimitriou},
+  \bibinfo{person}{Giorgos Filandrianos}, {and} \bibinfo{person}{Giorgos
+  Stamou}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Evaluating Counterfactual Strategic Reasoning in
+  Large Language Models}. In \bibinfo{booktitle}{\emph{Proceedings of the Fifth
+  Workshop on Generation, Evaluation and Metrics}}.
+  \bibinfo{publisher}{Association for Computational Linguistics},
+  \bibinfo{pages}{309--354}.
+\newblock
+\href{https://doi.org/10.18653/v1/2026.gem-main.31}{doi:\nolinkurl{10.18653/v1/2026.gem-main.31}}
+
+
+\bibitem[Guo et~al\mbox{.}(2026)]%
+        {guo2026tmgebench}
+\bibfield{author}{\bibinfo{person}{Yu Guo}, \bibinfo{person}{Haochuan Wang},
+  {and} \bibinfo{person}{Xiachong Feng}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Game-Theoretic Evaluation of Strategic Reasoning in
+  Large Language Models: From Complete Coverage to Compositional Complexity}.
+\newblock \bibinfo{journal}{\emph{Neurocomputing}}  \bibinfo{volume}{675}
+  (\bibinfo{year}{2026}), \bibinfo{pages}{133006}.
+\newblock
+\href{https://doi.org/10.1016/j.neucom.2026.133006}{doi:\nolinkurl{10.1016/j.neucom.2026.133006}}
+
+
+\bibitem[Herr et~al\mbox{.}(2024)]%
+        {herr2024strategic}
+\bibfield{author}{\bibinfo{person}{Nathan Herr}, \bibinfo{person}{Federico
+  Acero}, \bibinfo{person}{Roberta Raileanu}, \bibinfo{person}{Mar{\'i}a
+  P{\'e}rez-Ortiz}, {and} \bibinfo{person}{Ziyi Li}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Are Large Language Models Strategic Decision
+  Makers? A Study of Performance and Bias in Two-Player Non-Zero-Sum Games}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2407.04467}}
+  (\bibinfo{year}{2024}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.2407.04467}{doi:\nolinkurl{10.48550/arXiv.2407.04467}}
+
+
+\bibitem[Holm(1979)]%
+        {holm1979procedure}
+\bibfield{author}{\bibinfo{person}{Sture Holm}.}
+  \bibinfo{year}{1979}\natexlab{}.
+\newblock \showarticletitle{A Simple Sequentially Rejective Multiple Test
+  Procedure}.
+\newblock \bibinfo{journal}{\emph{Scandinavian Journal of Statistics}}
+  \bibinfo{volume}{6}, \bibinfo{number}{2} (\bibinfo{year}{1979}),
+  \bibinfo{pages}{65--70}.
+\newblock
+\urldef\tempurl%
+\url{https://www.jstor.org/stable/4615733}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Jia et~al\mbox{.}(2025)]%
+        {jia2025behavioral}
+\bibfield{author}{\bibinfo{person}{Jingru Jia}, \bibinfo{person}{Zehua Yuan},
+  \bibinfo{person}{Junhao Pan}, \bibinfo{person}{Paul~E. McNamara}, {and}
+  \bibinfo{person}{Deming Chen}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{LLM} Strategic Reasoning: Agentic Study through
+  Behavioral Game Theory}. In \bibinfo{booktitle}{\emph{Advances in Neural
+  Information Processing Systems 38}}.
+\newblock
+\urldef\tempurl%
+\url{https://proceedings.neurips.cc/paper_files/paper/2025/hash/54b13427fc2c9180f85c3d76cdcf076e-Abstract-Conference.html}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Komo et~al\mbox{.}(2025)]%
+        {komo2025shill}
+\bibfield{author}{\bibinfo{person}{Alexandra Komo}, \bibinfo{person}{Scott~Duke
+  Kominers}, {and} \bibinfo{person}{Tim Roughgarden}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Shill-Proof Auctions}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 26th ACM Conference on Economics
+  and Computation}}. \bibinfo{pages}{784}.
+\newblock
+\href{https://doi.org/10.1145/3736252.3742623}{doi:\nolinkurl{10.1145/3736252.3742623}}
+\newblock
+\shownote{One-page extended abstract; full version arXiv:2404.00475}.
+
+
+\bibitem[Lalley and Weyl(2018)]%
+        {lalley2018quadratic}
+\bibfield{author}{\bibinfo{person}{Steven~P. Lalley} {and}
+  \bibinfo{person}{E.~Glen Weyl}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Quadratic Voting: How Mechanism Design Can
+  Radicalize Democracy}.
+\newblock \bibinfo{journal}{\emph{AEA Papers and Proceedings}}
+  \bibinfo{volume}{108} (\bibinfo{year}{2018}), \bibinfo{pages}{33--37}.
+\newblock
+\href{https://doi.org/10.1257/pandp.20181002}{doi:\nolinkurl{10.1257/pandp.20181002}}
+
+
+\bibitem[Lor{\`e} and Heydari(2024)]%
+        {lore2024structure}
+\bibfield{author}{\bibinfo{person}{Nunzio Lor{\`e}} {and}
+  \bibinfo{person}{Babak Heydari}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Strategic Behavior of Large Language Models and the
+  Role of Game Structure versus Contextual Framing}.
+\newblock \bibinfo{journal}{\emph{Scientific Reports}}  \bibinfo{volume}{14}
+  (\bibinfo{year}{2024}), \bibinfo{pages}{18490}.
+\newblock
+\href{https://doi.org/10.1038/s41598-024-69032-z}{doi:\nolinkurl{10.1038/s41598-024-69032-z}}
+
+
+\bibitem[Mao et~al\mbox{.}(2025)]%
+        {mao2025alympics}
+\bibfield{author}{\bibinfo{person}{Shaoguang Mao}, \bibinfo{person}{Yuzhe Cai},
+  \bibinfo{person}{Yan Xia}, \bibinfo{person}{Wenshan Wu}, \bibinfo{person}{Xun
+  Wang}, \bibinfo{person}{Fengyi Wang}, \bibinfo{person}{Qiang Guan},
+  \bibinfo{person}{Tao Ge}, {and} \bibinfo{person}{Furu Wei}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{ALYMPICS}: {LLM} Agents Meet Game Theory}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 31st International Conference on
+  Computational Linguistics}}. \bibinfo{publisher}{Association for
+  Computational Linguistics}, \bibinfo{pages}{2845--2866}.
+\newblock
+\urldef\tempurl%
+\url{https://aclanthology.org/2025.coling-main.193/}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Mazorra and Della~Penna(2023)]%
+        {mazorra2023cost}
+\bibfield{author}{\bibinfo{person}{Bruno Mazorra} {and}
+  \bibinfo{person}{Nicol{\'a}s Della~Penna}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{The Cost of Sybils, Credible Commitments, and
+  False-Name Proof Mechanisms}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2301.12813}}
+  (\bibinfo{year}{2023}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.2301.12813}{doi:\nolinkurl{10.48550/arXiv.2301.12813}}
+
+
+\bibitem[Porter and Shoham(2005)]%
+        {porter2005cheating}
+\bibfield{author}{\bibinfo{person}{Ryan Porter} {and} \bibinfo{person}{Yoav
+  Shoham}.} \bibinfo{year}{2005}\natexlab{}.
+\newblock \showarticletitle{On Cheating in Sealed-Bid Auctions}.
+\newblock \bibinfo{journal}{\emph{Decision Support Systems}}
+  \bibinfo{volume}{39}, \bibinfo{number}{1} (\bibinfo{year}{2005}),
+  \bibinfo{pages}{41--54}.
+\newblock
+\href{https://doi.org/10.1016/j.dss.2004.08.006}{doi:\nolinkurl{10.1016/j.dss.2004.08.006}}
+
+
+\bibitem[Todo et~al\mbox{.}(2009)]%
+        {todo2009characterizing}
+\bibfield{author}{\bibinfo{person}{Taiki Todo}, \bibinfo{person}{Atsushi
+  Iwasaki}, \bibinfo{person}{Makoto Yokoo}, {and} \bibinfo{person}{Yuko
+  Sakurai}.} \bibinfo{year}{2009}\natexlab{}.
+\newblock \showarticletitle{Characterizing False-Name-Proof Allocation Rules in
+  Combinatorial Auctions}. In \bibinfo{booktitle}{\emph{Proceedings of the 8th
+  International Conference on Autonomous Agents and Multiagent Systems}}.
+  \bibinfo{pages}{265--272}.
+\newblock
+\urldef\tempurl%
+\url{https://www.ifaamas.org/Proceedings/aamas09/pdf/01_Full%20Papers/04a_23_131_FP_0865.pdf}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Wagman and Conitzer(2014)]%
+        {wagman2014voting}
+\bibfield{author}{\bibinfo{person}{Liad Wagman} {and} \bibinfo{person}{Vincent
+  Conitzer}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{False-Name-Proof Voting with Costs over Two
+  Alternatives}.
+\newblock \bibinfo{journal}{\emph{International Journal of Game Theory}}
+  \bibinfo{volume}{43}, \bibinfo{number}{3} (\bibinfo{year}{2014}),
+  \bibinfo{pages}{599--618}.
+\newblock
+\href{https://doi.org/10.1007/s00182-013-0398-2}{doi:\nolinkurl{10.1007/s00182-013-0398-2}}
+
+
+\bibitem[Xia et~al\mbox{.}(2024)]%
+        {xia2024bargaining}
+\bibfield{author}{\bibinfo{person}{Tian Xia}, \bibinfo{person}{Zhiwei He},
+  \bibinfo{person}{Tong Ren}, \bibinfo{person}{Yibo Miao},
+  \bibinfo{person}{Zhuosheng Zhang}, \bibinfo{person}{Yang Yang}, {and}
+  \bibinfo{person}{Rui Wang}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Measuring Bargaining Abilities of {LLMs}: A
+  Benchmark and a Buyer-Enhancement Method}. In
+  \bibinfo{booktitle}{\emph{Findings of the Association for Computational
+  Linguistics: ACL 2024}}. \bibinfo{publisher}{Association for Computational
+  Linguistics}, \bibinfo{pages}{3579--3602}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.findings-acl.213}{doi:\nolinkurl{10.18653/v1/2024.findings-acl.213}}
+
+
+\bibitem[Yokoo et~al\mbox{.}(2001)]%
+        {yokoo2001robust}
+\bibfield{author}{\bibinfo{person}{Makoto Yokoo}, \bibinfo{person}{Yuko
+  Sakurai}, {and} \bibinfo{person}{Shigeo Matsubara}.}
+  \bibinfo{year}{2001}\natexlab{}.
+\newblock \showarticletitle{Robust Combinatorial Auction Protocol against
+  False-Name Bids}.
+\newblock \bibinfo{journal}{\emph{Artificial Intelligence}}
+  \bibinfo{volume}{130}, \bibinfo{number}{2} (\bibinfo{year}{2001}),
+  \bibinfo{pages}{167--181}.
+\newblock
+\href{https://doi.org/10.1016/S0004-3702(01)00077-7}{doi:\nolinkurl{10.1016/S0004-3702(01)00077-7}}
+
+
+\bibitem[Yokoo et~al\mbox{.}(2004)]%
+        {yokoo2004effect}
+\bibfield{author}{\bibinfo{person}{Makoto Yokoo}, \bibinfo{person}{Yuko
+  Sakurai}, {and} \bibinfo{person}{Shigeo Matsubara}.}
+  \bibinfo{year}{2004}\natexlab{}.
+\newblock \showarticletitle{The Effect of False-Name Bids in Combinatorial
+  Auctions: New Fraud in Internet Auctions}.
+\newblock \bibinfo{journal}{\emph{Games and Economic Behavior}}
+  \bibinfo{volume}{46}, \bibinfo{number}{1} (\bibinfo{year}{2004}),
+  \bibinfo{pages}{174--188}.
+\newblock
+\href{https://doi.org/10.1016/S0899-8256(03)00045-9}{doi:\nolinkurl{10.1016/S0899-8256(03)00045-9}}
+
+
+\end{thebibliography}

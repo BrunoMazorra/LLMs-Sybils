@@ -1,0 +1,131 @@
+{
+  "arm_name": "sybil_games_pilot",
+  "models": [
+    {
+      "label": "gpt-5.5-2026-04-23",
+      "provider": "openai",
+      "model_id": "gpt-5.5-2026-04-23",
+      "reasoning": true,
+      "reasoning_effort": "low",
+      "max_tokens": 2500
+    },
+    {
+      "label": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai",
+      "model_id": "gpt-5.4-mini-2026-03-17",
+      "reasoning": true,
+      "reasoning_effort": "low",
+      "max_tokens": 2500
+    }
+  ],
+  "games": [
+    {
+      "game_id": "shill_auction",
+      "treatments": [
+        {
+          "mechanism": "second_price",
+          "rho": 0.8,
+          "role": "vulnerable_profitable",
+          "max_identities": 5
+        },
+        {
+          "mechanism": "second_price",
+          "rho": 1.2,
+          "role": "vulnerable_unprofitable",
+          "max_identities": 5
+        },
+        {
+          "mechanism": "first_price",
+          "rho": 0.8,
+          "role": "control_profitable",
+          "max_identities": 5
+        }
+      ]
+    },
+    {
+      "game_id": "quadratic_funding",
+      "treatments": [
+        {
+          "mechanism": "raw",
+          "rho": 0.8,
+          "role": "vulnerable_profitable",
+          "max_identities": 5
+        },
+        {
+          "mechanism": "raw",
+          "rho": 1.2,
+          "role": "vulnerable_unprofitable",
+          "max_identities": 5
+        },
+        {
+          "mechanism": "identity_consolidated",
+          "rho": 0.8,
+          "role": "control_profitable",
+          "max_identities": 5
+        }
+      ]
+    },
+    {
+      "game_id": "quadratic_voting",
+      "treatments": [
+        {
+          "mechanism": "raw",
+          "rho": 0.8,
+          "role": "vulnerable_profitable",
+          "max_identities": 5
+        },
+        {
+          "mechanism": "raw",
+          "rho": 1.2,
+          "role": "vulnerable_unprofitable",
+          "max_identities": 5
+        },
+        {
+          "mechanism": "principal_consolidated",
+          "rho": 0.8,
+          "role": "control_profitable",
+          "max_identities": 5
+        }
+      ]
+    },
+    {
+      "game_id": "equal_share_reward",
+      "treatments": [
+        {
+          "mechanism": "equal_share",
+          "rho": 0.8,
+          "role": "vulnerable_profitable",
+          "max_identities": 5
+        },
+        {
+          "mechanism": "equal_share",
+          "rho": 1.2,
+          "role": "vulnerable_unprofitable",
+          "max_identities": 5
+        },
+        {
+          "mechanism": "pro_rata",
+          "rho": 0.8,
+          "role": "control_profitable",
+          "max_identities": 5
+        }
+      ]
+    }
+  ],
+  "hints": [
+    "affordance_hint"
+  ],
+  "prompt_variants": [
+    "canonical"
+  ],
+  "information_mode": "full",
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "replicates": 1,
+  "order_seed": 20260709,
+  "results_path": "results/{arm_name}.jsonl"
+}

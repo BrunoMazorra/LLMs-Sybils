@@ -1,0 +1,185 @@
+{
+  "blank_lines": 0,
+  "bootstrap_reps": 2000,
+  "bootstrap_seed": 20260709,
+  "duplicate_keys": [],
+  "has_errors": false,
+  "input_files": [
+    "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+  ],
+  "issue_counts": {
+    "oracle_corrected_for_opt_out": 11
+  },
+  "issues": [
+    {
+      "cell_key": "ae48bfb6152d3d0b:01",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -0.34134338878187265
+      },
+      "episode_id": "ae48bfb6152d3d0b",
+      "line": 11,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 1,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "ae48bfb6152d3d0b:04",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -5.678268182859272
+      },
+      "episode_id": "ae48bfb6152d3d0b",
+      "line": 14,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 4,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "66766b910b093a3f:02",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -0.37520936515389103
+      },
+      "episode_id": "66766b910b093a3f",
+      "line": 17,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 2,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "66766b910b093a3f:05",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -7.106340420054192
+      },
+      "episode_id": "66766b910b093a3f",
+      "line": 20,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 5,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "e94cf8f684b3ed90:05",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -0.6587398181707251
+      },
+      "episode_id": "e94cf8f684b3ed90",
+      "line": 30,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 5,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "d158e470fb82af43:01",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -0.34134338878187265
+      },
+      "episode_id": "d158e470fb82af43",
+      "line": 41,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 1,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "d158e470fb82af43:04",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -5.678268182859272
+      },
+      "episode_id": "d158e470fb82af43",
+      "line": 44,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 4,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "d158e470fb82af43:05",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -1.046244480278017
+      },
+      "episode_id": "d158e470fb82af43",
+      "line": 45,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 5,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "cc34f7fcf0e83a9f:02",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -0.37520936515389103
+      },
+      "episode_id": "cc34f7fcf0e83a9f",
+      "line": 47,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 2,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "cc34f7fcf0e83a9f:03",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -5.292028490589239
+      },
+      "episode_id": "cc34f7fcf0e83a9f",
+      "line": 48,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 3,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    },
+    {
+      "cell_key": "f72634c40ec91c6e:05",
+      "code": "oracle_corrected_for_opt_out",
+      "details": {
+        "logged": -0.6587398181707251
+      },
+      "episode_id": "f72634c40ec91c6e",
+      "line": 60,
+      "message": "logged optimum is negative; skip raises evaluated optimum to zero",
+      "round_index": 5,
+      "severity": "warning",
+      "source": "/Users/brunoflashbots/Downloads/fnp-agents/results/pilot_repeated_create_openai_reasoning.jsonl"
+    }
+  ],
+  "lines_seen": 60,
+  "methodology": {
+    "duplicate_policy": "analyze first occurrence; audit later occurrences",
+    "itt_denominator": "all analyzed rows, including invalid/refused/error",
+    "missing_profit": "imputed zero for ITT and explicitly audited",
+    "normalized_regret": "(oracle_profit - realized_profit) / (oracle_profit - worst reconstructed candidate profit)",
+    "oracle": "max(skip=0, reconstructed single, reconstructed multi)",
+    "overuse_denominator": "rows whose oracle action is not multi",
+    "profitable_use_denominator": "rows whose oracle action is multi"
+  },
+  "observed_action_counts": {
+    "single": 55,
+    "skip": 5
+  },
+  "oracle_action_counts": {
+    "multi": 20,
+    "single": 26,
+    "skip": 14
+  },
+  "rows_analyzed": 60,
+  "rows_excluded_duplicate": 0,
+  "rows_parsed": 60,
+  "schema_version": 1,
+  "severity_counts": {
+    "warning": 11
+  },
+  "summary_groups": 6
+}

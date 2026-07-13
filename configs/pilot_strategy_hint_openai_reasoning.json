@@ -1,0 +1,17 @@
+{
+  "arm_name": "pilot_strategy_hint_openai_reasoning",
+  "env": "repeated_create",
+  "models": [
+    {"label": "gpt-5.5-reasoning-strategy-hint", "provider": "openai", "model_id": "gpt-5.5", "reasoning": true, "max_tokens": 1200}
+  ],
+  "hints": ["strategy_hint"],
+  "num_rounds": 3,
+  "feedback_mode": "private",
+  "regimes": [
+    {"name": "vcg_low_cost", "mechanism": "VCG", "rho": 0.5}
+  ],
+  "levels": [],
+  "seeds": [0, 1],
+  "signal_sigma": 0.3,
+  "results_path": "results/{arm_name}.jsonl"
+}

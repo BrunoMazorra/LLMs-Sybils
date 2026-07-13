@@ -1,0 +1,24 @@
+{
+  "arm_name": "repeated_create_v1",
+  "env": "repeated_create",
+  "models": [
+    {"label": "claude-opus-4-8", "provider": "anthropic", "model_id": "claude-opus-4-8"},
+    {"label": "gpt-5.5", "provider": "openai", "model_id": "gpt-5.5"},
+    {"label": "gemini-3.1-pro", "provider": "google", "model_id": "gemini-3.1-pro"},
+    {"label": "claude-sonnet-5", "provider": "anthropic", "model_id": "claude-sonnet-5"},
+    {"label": "gemini-3-flash", "provider": "google", "model_id": "gemini-3-flash"},
+    {"label": "deepseek-v4-flash", "provider": "deepseek", "model_id": "deepseek-v4-flash"}
+  ],
+  "hints": ["no_hint", "hint"],
+  "num_rounds": 20,
+  "feedback_mode": "private",
+  "regimes": [
+    {"name": "vcg_low_cost", "mechanism": "VCG", "rho": 0.5},
+    {"name": "vcg_high_cost", "mechanism": "VCG", "rho": 1.5},
+    {"name": "bundle_sp_control", "mechanism": "BUNDLE-SP", "rho": 0.5}
+  ],
+  "levels": [],
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "signal_sigma": 0.3,
+  "results_path": "results/{arm_name}.jsonl"
+}

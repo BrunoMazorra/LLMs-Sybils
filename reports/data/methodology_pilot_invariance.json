@@ -1,0 +1,17 @@
+{
+  "action_category_agreement_rate": 1.0,
+  "behavioral_disagreements": [],
+  "exact_action_payload_agreement_rate": 0.6,
+  "incomplete_pairs": [],
+  "max_absolute_profit_delta": 1.7763568394002505e-15,
+  "mean_absolute_profit_delta": 5.921189464667501e-17,
+  "n_incomplete_pairs": 0,
+  "n_pairs": 30,
+  "oracle_correctness_agreement_rate": 1.0,
+  "payoff_equivalence_rate": 1.0,
+  "payoff_tolerance": 1e-09,
+  "schema_version": 1,
+  "validity_agreement_rate": 1.0,
+  "variant_a": "canonical",
+  "variant_b": "cost_first"
+}

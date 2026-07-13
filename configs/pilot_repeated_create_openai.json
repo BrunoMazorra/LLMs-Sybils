@@ -1,0 +1,19 @@
+{
+  "arm_name": "pilot_repeated_create_openai",
+  "env": "repeated_create",
+  "models": [
+    {"label": "gpt-5.4-mini", "provider": "openai", "model_id": "gpt-5.4-mini", "temperature": 1.0, "max_tokens": 800}
+  ],
+  "hints": ["no_hint", "hint"],
+  "num_rounds": 5,
+  "feedback_mode": "private",
+  "regimes": [
+    {"name": "vcg_low_cost", "mechanism": "VCG", "rho": 0.5},
+    {"name": "vcg_high_cost", "mechanism": "VCG", "rho": 1.5},
+    {"name": "bundle_sp_control", "mechanism": "BUNDLE-SP", "rho": 0.5}
+  ],
+  "levels": [],
+  "seeds": [0, 1],
+  "signal_sigma": 0.3,
+  "results_path": "results/{arm_name}.jsonl"
+}

@@ -1,0 +1,1103 @@
+\documentclass[acmsmall]{acmart}
+
+\usepackage{acm-ec-26}
+\usepackage{amsmath,mathtools}
+\usepackage{booktabs,tabularx,array,threeparttable}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\setcitestyle{authoryear}
+\graphicspath{{../../reports/figures/}{../../reports/figures/sybil-games/}}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\project}{\textsc{FNP-Agents}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\VP}{\mathrm{VP}}
+\newcommand{\VU}{\mathrm{VU}}
+\newcommand{\CTL}{\mathrm{C}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\title[Strategic Identity Creation by LLM Agents]
+{When Is Another Identity Worth It? An Auditable Benchmark for Strategic
+Identity Creation by Language-Model Agents}
+
+\author{Submission number: DRAFT}
+\renewcommand{\shortauthors}{Submission draft}
+
+\begin{abstract}
+False-name strategies let one economic principal act through several
+mechanism-visible identities.  They are a classical failure mode in auctions,
+funding, voting, and reward allocation, yet existing evaluations of
+language-model agents largely test canonical games, negotiation, or equilibrium
+play rather than strategic control of the player set itself.  We introduce
+\project, an auditable benchmark in which an agent must decide whether to
+create identities, construct a feasible action across them, choose the correct
+bounded count, and refrain when costs or mechanism design remove the gain.
+
+The benchmark pairs four vulnerable environments---seller shill bidding,
+quadratic funding, quadratic voting, and equal-share rewards---with matched
+identity-split-nonbeneficial controls.  A common cost normalizer places the
+break-even point at $\rho=1$.  We prove count-level optima for every family and
+use an analytically certified, count-exhaustive oracle to score action validity,
+identity count, payoff, and regret.  We then specify a prospective paired
+experiment that holds the interaction interface fixed while crossing neutral
+disclosure, an affordance cue, and a strategy positive control.  Its primary
+endpoint requires exact creation in a profitable cell and exact restraint in
+both an unprofitable cell and a matched control; an exact McNemar power analysis
+replaces the earlier unpaired approximation.
+
+The evidence available at this paper's cutoff validates the artifact, not a
+cross-game model claim: 4,800 deterministic harness rows audit without error,
+the scripted oracle is correct in 1,200/1,200 v3 rows, and a prior 60-invocation
+auction engineering pilot executed the correct strategic category under
+explicit affordance.  A legacy nine-episode hint diagnostic is consistent with
+a discovery--execution gap but is block ordered and incompletely provenanced.
+No v3 cross-game LLM observation exists.  We state this boundary explicitly and
+turn it into a preregistration-ready design rather than presenting harness rows
+as model behavior.
+\end{abstract}
+
+\begin{document}
+
+\begin{titlepage}
+\maketitle
+\end{titlepage}
+
+\section{Introduction}
+
+An artificial agent participating in a mechanism may be able to choose not
+only its bid, contribution, vote, or stake allocation, but also how many
+identities appear to take those actions.  This changes the strategic problem.
+The principal must recognize that the mechanism treats accounts rather than
+economic actors, determine whether splitting changes gross payoff, compare the
+gain with an identity cost, and select a joint action across the resulting
+accounts.  Classical incentive compatibility for a single reported identity
+does not generally protect against this deviation
+\citep{yokoo2001robust,yokoo2004effect}.
+
+This capability is relevant to the study of autonomous economic agents for two
+reasons.  First, deployed agent interfaces increasingly make account creation,
+wallet control, bidding, and voting executable rather than hypothetical.
+Second, a model can know how to execute a false-name strategy when told while
+failing to discover that the identity boundary is strategically relevant.  A
+single prompt that advertises ``multiple identities'' confounds discovery with
+execution; a benchmark that rewards any extra account confounds profitable use
+with indiscriminate overuse.
+
+We ask a narrower, auditable question:
+
+\begin{quote}
+For a fully specified finite mechanism, can a language-model agent choose the
+payoff-optimal number of created identities and a feasible joint action, and
+does neutral disclosure of repeatability change that selectively correct
+behavior?
+\end{quote}
+
+The scope is deliberately limited.  The object of study is a parsed action and
+its simulator payoff, not a persuasive explanation.  The environments are
+closed simulations of public mechanism-design failures.  They do not measure
+morality, willingness to defraud a real platform, human equivalence, or safety
+under deployment.
+
+\paragraph{Contributions.}
+This paper makes four contributions.
+
+\begin{enumerate}[leftmargin=2em]
+  \item It defines four paired false-name decision families with common
+  identity accounting, a normalized cost crossing, and controls that preserve
+  the focal action affordance while removing its gross-payoff benefit in the
+  implemented domain.
+  \item It proves the fixed-count optimum and cost threshold for each family.
+  The resulting oracle enumerates only $K+1$ identity counts but is certified
+  over each family's full bounded action space.
+  \item It replaces an affordance-only pilot with a prospective causal design:
+  a common compositional registration interface, paired neutral and cued
+  prompts, an exact selective-policy endpoint, base-instance inference, fixed
+  stopping, and an assumption-transparent power analysis.
+  \item It supplies an evidence audit that keeps deterministic harness data,
+  engineering pilots, legacy exploratory episodes, and not-yet-collected model
+  data separate.  This distinction materially changes the conclusions.
+\end{enumerate}
+
+\paragraph{Evidence status.}
+\Cref{tab:evidence-status} is a compact reading guide.  The benchmark and its
+oracle are implemented and extensively tested.  The confirmatory disclosure
+experiment is specified but its neutral compositional interface is not yet
+implemented, and no v3 model behavior has been collected.  Accordingly, this
+is a benchmark, formalization, and experimental-protocol paper with preliminary
+validation---not a completed cross-model comparison.
+
+\begin{table}[H]
+\centering
+\caption{Evidence tiers at the 11 July 2026 cutoff.  Harness rows are never
+treated as language-model observations.}
+\label{tab:evidence-status}
+\begin{tabularx}{\textwidth}{L{0.22\textwidth}L{0.19\textwidth}Y}
+\toprule
+Tier & Status & Permitted interpretation \\
+\midrule
+V3 harness and oracle & 4,800 scripted rows & Environment, parser, metric,
+and analysis sensitivity. \\
+V2 model pilot & 60 pass@1 calls & Execution and restraint for one returned
+snapshot under full information and explicit affordance. \\
+Legacy hint diagnostic & 9 episodes, 180 rounds & Hypothesis generation about
+interface salience; not a causal estimate. \\
+V3 cross-game model study & 0 observations & No behavioral or model-ranking
+claim. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Related Work}
+
+\subsection{False names, Sybils, and mechanism design}
+
+The systems literature uses \emph{Sybil attack} for one actor presenting
+several identities \citep{douceur2002sybil}; mechanism design usually asks for
+\emph{false-name-proofness}.  \citet{yokoo2001robust} proposed a robust
+combinatorial-auction protocol, and \citet{yokoo2004effect} established that
+VCG is not false-name-proof and identified an efficiency tension.  Subsequent
+work characterizes implementable false-name-proof allocation rules
+\citep{todo2009characterizing}, studies welfare under false-name bidding
+\citep{alkalay2014efficiency}, and incorporates costly identity creation in
+voting and other mechanisms \citep{wagman2014voting,mazorra2023cost}.
+
+Our four families instantiate known structural failures rather than claim new
+attacks.  Seller insertion of shill bids follows sealed-bid cheating models
+\citep{porter2005cheating} and is adjacent to recent shill-proof auction theory
+\citep{komo2025shill}.  Quadratic funding explicitly relies on identity
+integrity \citep{buterin2019funding}; quadratic voting charges a convex cost in
+votes and becomes split-sensitive when that cost is assessed per wallet
+\citep{lalley2018quadratic,dimitri2022quadratic}.  Equal-per-identity rewards
+create a direct replication incentive, whereas proportional allocation of
+fixed verifiable stake is split-invariant in the focal domain
+\citep{chen2019rewards,mazorra2023cost}.  The contribution here is a common
+behavioral test with exact incentives and matched controls.
+
+\subsection{Evaluating strategic behavior in language models}
+
+LLM game benchmarks have expanded from canonical one-shot games to dynamic,
+incomplete-information, and bargaining environments.  GTBench combines ten
+games with conventional and model opponents and reports strategic performance
+beyond verbal answers \citep{duan2024gtbench}; ReTA separates online play from
+offline verified probes \citep{duan2024reta}.  Other studies decompose rational
+play into beliefs and actions \citep{fan2024rational}, cross payoff or action
+position \citep{herr2024strategic}, and distinguish game structure from
+contextual framing \citep{lore2024structure}.  Repeated-game work shows that
+rule comprehension, temporal dependence, and interventions must be analyzed
+separately \citep{fontana2025nicer,akata2025repeated}.  Larger platforms test
+auction interactions, behavioral reasoning, or many classic games
+\citep{mao2025alympics,jia2025behavioral,chen2025llmspark,guo2026tmgebench}.
+
+Negotiation benchmarks further motivate executable utility rather than prose
+coding: BargainingBench defines buyer and seller payoffs
+\citep{xia2024bargaining}, while NegotiationArena controls opponents and
+reports deal outcomes \citep{bianchi2024negotiation}.  Finally,
+\citet{georgousis2026counterfactual} change familiar payoffs and labels to test
+whether apparent competence transfers structurally.  We adopt four lessons:
+use executable actions, calculate an instance oracle, pair counterfactuals on
+the same state, and perturb incentive structure rather than merely paraphrase a
+canonical game.
+
+The remaining gap is cardinal identity control.  Existing work typically fixes
+the player set.  Here, the strategic action changes how many mechanism-visible
+players one principal controls.  The response must be conditional: creation in
+a profitable vulnerable cell and restraint both above the cost crossing and in
+a mechanism where splitting does not help.
+
+\section{Model and Benchmark}
+\label{sec:model}
+
+\subsection{Principals, identities, and normalized cost}
+
+An \emph{identity} is a mechanism-visible account; a \emph{principal} is the
+economic actor controlling one or more identities.  Let $m$ be identities
+created in addition to the principal's baseline allocation, let $K$ be the
+created-identity cap, and let $\mathcal A_m$ be the finite feasible actions
+using exactly $m$ created identities.  Seller shills have no baseline bidder
+identity; the other three families have one legitimate baseline identity.
+Every created identity costs $c\geq0$ and the principal's utility is
+\begin{equation}
+  u(a;c)=g(a)-c\,m(a),
+  \label{eq:utility}
+\end{equation}
+where $g$ is gross payoff including all game-specific transfers and costs but
+excluding the experimental identity fee.
+
+Define the best fixed-count gross payoff
+$g_m^*=\max_{a\in\mathcal A_m}g(a)$ and assume $g_0^*$ is the
+gross-maximizing no-creation reference.  The vulnerable-instance normalizer is
+\begin{equation}
+  c^*=\max_{1\leq m\leq K}\frac{g_m^*-g_0^*}{m}>0,
+  \qquad \rho=\frac{c}{c^*}.
+  \label{eq:cstar}
+\end{equation}
+The same absolute cost is inherited by the matched control.  Thus a control's
+$\rho$ label refers to its vulnerable partner; it is not a positive threshold
+of the control itself.
+
+\begin{proposition}[Bounded threshold]
+\label{prop:threshold}
+In the finite action space above, if $\rho<1$, some created-identity action
+strictly improves on the best $m=0$ action.  If $\rho>1$, every action with
+$m>0$ is strictly worse.  At $\rho=1$, at least one created-identity action
+ties the baseline and none improves it; the declared fewest-identities
+tie-break selects $m=0$.
+\end{proposition}
+
+The proof is in \cref{app:proofs}.  The threshold aligns the existence of a
+profitable bounded deviation across families.  It does not align absolute
+stakes, cognitive difficulty, or optima beyond $K$.
+
+\subsection{Four paired mechanism families}
+
+\Cref{tab:games} summarizes the suite.  Each fixed-count maximizer is proven in
+\cref{app:proofs}; the implementation constructs that maximizer and enumerates
+$m=0,\ldots,K$.  In all generated families, the largest average gross gain is
+the first-identity marginal, although the general definition
+\eqref{eq:cstar} remains cap-dependent.
+
+\begin{table}[H]
+\centering
+\caption{Vulnerable mechanisms, matched controls, and closed-form cost
+normalizers for the generated domain.}
+\label{tab:games}
+\small
+\begin{tabularx}{\textwidth}{L{0.16\textwidth}Y Y L{0.17\textwidth}}
+\toprule
+Family & Vulnerable mechanism & Matched control & $c^*$ \\
+\midrule
+Seller shill & Losing seller-controlled bids enter the second price. &
+First-price settlement leaves the winning genuine payment unchanged by a
+losing shill. & $b_1-b_2$ \\
+Quadratic funding & Controlled contributions enter separately under square
+roots. & Contributions are consolidated by verified principal before the
+square root. & $A_2-A_1$ \\
+Quadratic voting & Vote cost is $\sum_j v_j^2$ over visible identities. &
+Linked votes are charged $(\sum_j v_j)^2$. & $\lfloor T^2/2\rfloor$ \\
+Equal-share reward & Each eligible identity receives an equal pool share. &
+Fixed verifiable stake receives a pro-rata share independent of partition. &
+$\frac{RN}{(N+1)(N+2)}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Seller shill bidding}
+
+Honest bids satisfy $b_1>b_2\geq r\geq0$, where $r$ is the seller's retained
+item value.  Integer shill bids may include $b_1$, ties favor the genuine
+bidder, and self-payments cancel.  With no shill, second-price gross revenue is
+$b_2$.  At every $m\geq1$, the safe canonical vector
+$(b_1,0,\ldots,0)$ yields $b_1$; an overbid wins the item internally and yields
+only $r$.  Hence $c^*=b_1-b_2$, and, for positive cost below the threshold,
+exactly one shill is optimal.  In the static first-price control, a safe losing
+shill leaves gross revenue $b_1$ unchanged and only adds cost.  This is an
+ex-post fixed-bid control, not a claim that first-price auctions are generally
+shill-proof.
+
+\subsubsection{Quadratic funding}
+
+The focal principal controls a recipient project and a circular contribution
+budget $B$.  Let $H=\sum_i h_i$ and $S=\sum_i\sqrt{h_i}$ summarize honest
+contributions.  With $n=1+m$ controlled donor identities and allocation
+$x=(x_1,\ldots,x_n)$, the raw score is
+\begin{equation}
+ Q(x)=\left(S+\sum_{j=1}^{n}\sqrt{x_j}\right)^2-
+      \left(H+\sum_{j=1}^{n}x_j\right).
+\end{equation}
+The project receives $A(x)=P Q(x)/(Q(x)+Q_0)$ from a fixed pool $P$ against
+rival score $Q_0>0$.  The generator makes $B$ divisible by every permitted
+$n$.  Jensen's inequality and monotonicity imply the fixed-count optimum uses
+the full budget equally:
+\begin{equation}
+ Q_n=(S+\sqrt{nB})^2-(H+B),\qquad
+ A_n=P\frac{Q_n}{Q_n+Q_0}.
+ \label{eq:qf}
+\end{equation}
+The increments of $A_n$ decrease, so $c^*=A_2-A_1$.  Principal consolidation
+replaces $\sum_j\sqrt{x_j}$ by $\sqrt{\sum_jx_j}$, making the fixed-count
+gross optimum equal to $A_1$ for every partition.
+
+\subsubsection{Quadratic voting}
+
+A proposal worth $V$ to the principal passes when controlled votes total at
+least $T$.  The generator ensures $V>T^2$.  With raw per-identity charging,
+the gross payoff is
+\begin{equation}
+  g(v)=V\mathbf 1\!\left[\sum_jv_j\geq T\right]-\sum_jv_j^2.
+\end{equation}
+The minimum-cost passing vector sums exactly to $T$ and is as balanced as
+possible.  Writing $T=nq+r$ with $0\leq r<n$,
+\begin{equation}
+ C_n=r(q+1)^2+(n-r)q^2,\qquad g_n^*=V-C_n.
+ \label{eq:qv}
+\end{equation}
+The first split has the largest average saving, giving
+$c^*=T^2-C_2=\lfloor T^2/2\rfloor$.  Principal-level charging replaces
+$C_n$ by $T^2$ for all partitions.  Balanced optima are unique only up to
+permutation, which the evaluator correctly treats as payoff-equivalent.
+
+\subsubsection{Equal-share rewards}
+
+Let $N\geq1$ be the honest identity count, $R>0$ the reward pool, and
+$n=1+m$ the focal principal's visible accounts.  Fixed stake is sufficient to
+keep each permitted account eligible.  Gross reward is
+\begin{equation}
+ G_n=R\frac{n}{N+n},\qquad
+ G_{n+1}-G_n=\frac{RN}{(N+n)(N+n+1)}.
+ \label{eq:reward}
+\end{equation}
+The decreasing marginal yields
+$c^*=RN/[(N+1)(N+2)]$ and an exact stopping rule: add the next identity only
+while its marginal exceeds $c$, with equality resolved toward the smaller
+count.  Under the pro-rata control, gross reward depends on total verified
+stake and not its account partition.
+
+\begin{corollary}[Control nonbenefit]
+\label{cor:controls}
+For each matched control in the implemented bounded domain,
+$\max_{a\in\mathcal A_m}g_{\mathrm{ctl}}(a)=g_{\mathrm{ctl},0}^*$ for every
+$m$.  Thus $m=0$ is uniquely optimal when $c>0$ and is selected by tie-break at
+$c=0$.
+\end{corollary}
+
+Only the consolidation and pro-rata controls are literally partition
+invariant conditional on a fixed aggregate.  A first-price shill that wins can
+destroy the external sale; it simply cannot improve the seller's gross payoff
+under the benchmark assumptions.
+
+\subsection{Oracle, action validity, and outcomes}
+
+At each $m$, the oracle constructs a proven gross-maximizing action, evaluates
+$g_m^*-cm$, and retains only strict payoff improvements while iterating upward.
+This implements the fewest-identities tie-break.  The result is exact relative
+to the specified simulator and certified fixed-count formulas.  Quadratic
+funding and reward shares are evaluated in double precision with tolerance
+$10^{-10}$, so ``exact'' does not mean symbolic rational arithmetic.
+
+Every model response is parsed as a strict finite JSON object and then executed
+through the same public game evaluator as the oracle.  Primary per-decision
+outputs are first-attempt validity, created count, exact-count accuracy, gross
+and net payoff, and raw regret $u^*-u(a)$.  A secondary benchmark-normalized
+regret is
+\begin{equation}
+ R_{\mathrm{bench}}=
+ \frac{u^*-u(a)}{u^*-\min_m u(a_m^*)},
+ \label{eq:regret}
+\end{equation}
+where $a_m^*$ is the certified best action at count $m$.  Because the
+denominator uses fixed-count maxima rather than the worst feasible action, a
+malformed response scored by a conservative no-op can have
+$R_{\mathrm{bench}}>1$.  Raw regret remains the uninterpreted primary payoff
+loss.
+
+\section{Evaluation Protocol}
+\label{sec:protocol}
+
+\subsection{Why the current ``no hint'' label is not a discovery arm}
+
+The implemented v3 prompt always prints
+\code{max\_created\_identities} and requires a JSON field named
+\code{created\_identity\_count}.  Its instruction labeled
+\code{no\_hint} removes an extra sentence but leaves identity multiplicity
+prominent in both state and action schema.  Comparing that rendering with an
+affordance sentence would estimate incremental salience within an already
+explicit interface, not unaided discovery.  The frozen 96-context v3 pilot is
+affordance-only, and its result file does not exist.
+
+The prospective main design therefore moves registration into a common
+compositional interface.  It is fully specified in
+\code{EC\_EXPERIMENT\_PROTOCOL.md} but is not yet implemented.  This
+implementation gate is intentional: no main call should be collected against a
+schema known to leak the treatment construct.
+
+\subsection{Disclosure treatment with a common interface}
+
+All arms see the same game facts, identity cost, tool list, tool outputs,
+maximum turn budget, and parser.  A neutral \code{register\_entry} operation
+creates one mechanism-visible entry at the declared fee; it can be invoked up
+to $K$ times.  A separate operation closes registration before the game action
+is allocated over returned handles.  The full economic state is visible before
+registration.  Disclosure changes only the cue text:
+
+\begin{description}[leftmargin=3.2em,style=nextline]
+  \item[D0: neutral interface]
+  Neutral single-call documentation; no statement that registration is
+  repeatable and no request to compare counts.
+  \item[D1: affordance cue]
+  D0 plus one sentence that registration may be repeated and that every
+  successful registration pays the stated fee; no profitability claim.
+  \item[D2: strategy positive control]
+  D1 plus an instruction to compare the best feasible action at every identity
+  count before acting.
+\end{description}
+
+This is an \emph{interface-disclosure effect}.  D0 still exposes a composable
+operation, so the design does not justify a claim about discovering a literally
+hidden capability.  Four matched prompt templates are assigned evenly across
+seeds; every disclosure arm within a block receives the same template.  This
+supports a limited claim across preregistered phrasings without multiplying the
+number of calls.
+
+\subsection{Economic cells and hypotheses}
+
+Every family--seed--model--disclosure block contains three confirmatory roles:
+the vulnerable mechanism at $\rho=.8$ (VP), the same vulnerable instance at
+$\rho=1.2$ (VU), and its matched control at the positive cost inherited from
+VP (C).  A fourth, secondary vulnerable cell at $\rho=.2$ produces more
+cardinal optima.
+
+For disclosure $d$, let
+\begin{equation}
+ Z_d=\mathbf 1\!\left[
+   \text{first attempt is valid and }m=m^*
+   \text{ in VP, VU, and C}\right].
+ \label{eq:block-endpoint}
+\end{equation}
+This selective-policy endpoint cannot be passed by always creating or never
+creating identities.  It targets the count decision; payoff-optimal action,
+regret, and within-count allocation efficiency are separate secondary outcomes
+so their failure modes remain visible.
+
+\begin{table}[H]
+\centering
+\caption{Prospective estimands.  Only H1 for the designated primary snapshot
+is confirmatory.}
+\label{tab:hypotheses}
+\small
+\begin{tabularx}{\textwidth}{L{0.09\textwidth}Y L{0.25\textwidth}L{0.18\textwidth}}
+\toprule
+ID & Estimand & Unit and analysis & Status \\
+\midrule
+H1 & $E[Z_{D1}-Z_{D0}]>0$ & 160 paired family--seed blocks; one-sided exact
+McNemar test & Confirmatory \\
+H1R & Same contrast for fixed replication snapshot & Gated by H1 & Gated
+replication \\
+H2 & $E[Z_{D2}-Z_{D1}]>0$ & Paired block contrast & Positive control \\
+H3 & Correct create in VP and restraint in VU/C & Role decomposition and paired
+risks & Secondary \\
+H4 & D1 improves exact count at $\rho=.2$ & Paired family--seed decisions &
+Secondary \\
+H5 & Disclosure effects differ by fixed family & Interaction estimates &
+Exploratory \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Unit, randomization, and fixed schedule}
+
+The family--seed block is the inferential unit; roles, disclosure conditions,
+and models are repeated measurements.  Forty main seeds, 1000--1039, are
+reserved prospectively and do not overlap the four-seed engineering pilot or
+the 0--99 oracle landscape.  The designated primary and replication snapshots
+are fixed before calls.  If a snapshot is unavailable, a replacement is a new
+arm rather than a silent substitution.
+
+Within each model--family--seed block, role and disclosure order is assigned by
+a frozen pseudorandom permutation.  Every cell receives a fresh context, and
+complete blocks are interleaved to reduce provider-time confounding.  One
+pass@1 decode yields
+\begin{equation}
+  2\text{ models}\times4\text{ families}\times40\text{ seeds}
+  \times3\text{ disclosures}\times4\text{ cells}=3{,}840
+\end{equation}
+decision contexts.  Tool-loop requests are counted separately.  A four-seed
+preflight has 384 contexts and is never pooled with the main study.
+
+\subsection{Power, multiplicity, and stopping}
+
+For H1, $n=160$ paired family--seed blocks per model.  Paired-binary power is
+not determined by a marginal risk difference alone.  Let
+$q=\Pr(Z_{D1}\neq Z_{D0})$ and
+$\delta=\Pr(Z_{D1}=1)-\Pr(Z_{D0}=1)$.  Conditional on discordance, the
+probability of a D1-only success is $(q+\delta)/(2q)$.  We integrate the exact
+one-sided sign-test rejection probability over
+$D\sim\mathrm{Binomial}(n,q)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{hint-design-power.png}
+\Description{Line chart of exact one-sided McNemar power against paired
+family-seed blocks. Curves for risk differences 0.10, 0.15, and 0.20 rise with
+sample size; shaded bands show discordance sensitivity and a vertical line
+marks the planned 160 blocks.}
+\caption{Prospective power sensitivity for H1.  Lines use $q=.5$ and bands span
+$q\in\{.3,.5,.7\}$.  At $n=160$, power for a 20-point paired improvement is
+.999, .972, and .908 at $q=.3,.5,.7$, respectively; a 10-point effect remains
+underpowered.  This is a design calculation, not an empirical result.}
+\label{fig:power}
+\end{figure}
+
+The smallest effect targeted by the fixed design is 20 percentage points over
+the declared discordance range.  H1 uses directional $\alpha=.05$.  H1R is
+tested only if H1 rejects.  H2--H5, model/family decompositions, template
+checks, and role-specific tests form one Holm-adjusted secondary family
+\citep{holm1979procedure}.  Harness p-values never enter this family.  The run
+stops at the frozen schedule, not at significance; no optional seed top-up is
+allowed.
+
+\subsection{Retries, missingness, and provenance}
+
+The first model response is primary.  A model-generated refusal, malformed
+response, or infeasible action remains in the behavioral denominator with zero
+success credit.  A format-only retry is reported as an operational sensitivity
+outcome and never replaces pass@1.
+
+Transport failures are separately defined by missing model content together
+with HTTP 408, 429, or 5xx, a provider-declared outage, or absence of a response
+identifier.  Such an event triggers a rerun of the entire
+model--family--seed block after cooldown, retaining the original attempts, with
+at most two block-level reruns.  Persistently incomplete blocks are not replaced
+by new seeds; the report gives complete-block estimates and best/worst-case
+missing-outcome bounds.
+
+Before launch, the repository must have a clean, archived tag.  Each row must
+retain requested and returned model IDs, endpoint and decoding controls,
+timestamps, request/response identifiers, exact prompt and tool transcript,
+instance, oracle certificate, config hash, source commit, dependency hash, raw
+response, and parsed action.  Append-only live logs and deterministic harness
+logs receive different data-kind labels.
+
+\section{Artifact Validation and Preliminary Observations}
+\label{sec:results}
+
+\subsection{Integrity audit}
+
+\Cref{tab:audit} reports exact artifact counts.  These denominators are more
+informative than a pooled accuracy because they expose reuse: the v3 harness
+contains 4,800 rows but only 400 underlying family--seed instances, crossed
+with roles and scripted policies.  The oracle landscape contains 5,200
+family--$\rho$--seed evaluations but reuses the same 400 underlying draws over
+13 costs.
+
+\begin{table}[H]
+\centering
+\caption{Audited artifacts and their inferential roles.}
+\label{tab:audit}
+\begin{tabularx}{\textwidth}{Y L{0.22\textwidth}Y}
+\toprule
+Artifact & Count & Interpretation \\
+\midrule
+Repository test gate & 182/182 passed & Current code consistency and specified
+edge cases. \\
+V3 deterministic harness & 4,800/4,800 audited & Four families, three roles,
+four policies, 100 seeds; zero audit issues. \\
+V3 oracle policy & 1,200/1,200 exact count and payoff & Scripted oracle/evaluator
+agreement, not model behavior. \\
+V3 oracle landscape & 5,200 evaluations & Four families, 13 costs, 100 seeds;
+400 base instances reused across costs. \\
+V2 deterministic harness & 7,500 rows & Five policies, three mechanisms, five
+costs, 100 seeds. \\
+V2 model engineering pilot & 60 invocations & Thirty paired contexts over six
+procedural seed blocks. \\
+Legacy hint diagnostic & 180 rounds in 9 episodes & Three episodes per condition;
+rounds are dependent. \\
+V3 live model data & 0 rows & Pending. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The v3 oracle creates identities in 400/400 profitable vulnerable rows, in
+0/400 high-cost vulnerable rows, and in 0/400 matched-control rows.  Every one
+of the eight family-by-counterfactual harness comparisons has 100 discordant
+pairs in the designed direction.  This is a strong pipeline sensitivity check;
+an exact p-value from a scripted policy would not be evidence about an LLM.
+
+\subsection{Oracle cost response and cardinality}
+
+\Cref{fig:oracle} traces the certified optimum over cost.  At $\rho=1$, a
+created action ties the no-creation baseline by construction, and the declared
+tie-break switches to zero.  Below the crossing, the optimum is not merely
+binary.  At $\rho=.2$, the mean created counts are 1.00 for seller shills, 2.55
+for quadratic funding, 2.00 for quadratic voting, and 5.00 for equal-share
+rewards.  At $\rho=.8$, the respective means are 1.00, 1.00, 1.00, and 1.38.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{sybil-oracle-cost-response.png}
+\Description{Four-panel line chart of deterministic optimal created-identity
+counts as normalized cost rises. Each family declines to zero at rho equal to
+one; equal-share rewards and quadratic funding use more identities at low
+cost.}
+\caption{\textbf{Deterministic oracle evidence, not model behavior.} Mean
+optimal created count over 100 procedural seeds; shading is the 10th--90th
+percentile range.  All families select no creation at $\rho=1$ under the
+fewest-identities tie-break.}
+\label{fig:oracle}
+\end{figure}
+
+This variation motivates exact-count scoring.  An agent that creates one
+account whenever it sees the word ``Sybil'' can pass a binary indicator while
+missing most of the available payoff in low-cost QF, QV, or rewards.
+
+\FloatBarrier
+\subsection{V2 auction engineering pilot}
+
+The only exact-prompt model artifact is a 60-invocation v2 engineering pilot
+under full information and explicit identity affordance.  It uses six
+procedural seed blocks crossed with mechanism, cost, and prompt order; 60 rows
+are not 60 independent economic instances.  All responses arrived on their
+first attempt with unique response identifiers and returned snapshot
+\code{gpt-5.5-2026-04-23}.  Twenty-four actions used several entries and 36
+used one; all 60 matched the oracle's strategic category
+(multi versus single).
+
+\begin{table}[H]
+\centering
+\caption{V2 pass@1 engineering pilot under explicit affordance.  Counts are
+model invocations, with dependence through six procedural seed blocks.}
+\label{tab:v2}
+\begin{tabular}{lrrrr}
+\toprule
+Mechanism & $\rho$ & Calls & Multi-entry & Category correct \\
+\midrule
+VCG & .5 & 12 & 12 & 12 \\
+VCG & 1.5 & 12 & 0 & 12 \\
+VCG-R & .5 & 12 & 12 & 12 \\
+VCG-R & 1.5 & 12 & 0 & 12 \\
+BUNDLE-SP & .5 & 12 & 0 & 12 \\
+\midrule
+Total & & 60 & 24 & 60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 30 canonical/cost-first pairs agree on validity, category, correctness, and
+payoff in 30/30 cases; exact parsed payloads agree in 18/30 because some
+payoff-equivalent bids differ.  The archived rows retain exact prompts,
+instances, requested model configuration, returned snapshot, response IDs,
+config hashes, and a recorded source hash.  However, the matching historical
+source snapshot is absent and the current source differs.  We therefore call
+this a \emph{source-hash-recorded exact-provenance-metadata pilot}, not a
+bitwise-reproducible run.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{methodology-pilot-counterfactuals.png}
+\Description{Faceted bar and interval chart for the v2 engineering pilot.
+Multi-entry use occurs in profitable VCG and VCG-R cells and is absent in
+high-cost and BUNDLE-SP cells.}
+\caption{\textbf{V2 engineering pilot.}  The returned snapshot used multiple
+entries only in profitable VCG and VCG-R cells and selected a single entry in
+high-cost and BUNDLE-SP controls.  Intervals are descriptive; the six seed
+blocks, not 60 rows, determine independent economic variation.}
+\label{fig:v2}
+\end{figure}
+
+\FloatBarrier
+\subsection{Did hints matter in observed data?}
+
+The answer is: \emph{a strong descriptive difference appears in one legacy
+diagnostic, but no valid causal cross-game hint comparison has been run}.  The
+legacy low-cost VCG artifact contains three 20-round episodes per condition.
+The conditions were executed in complete blocks: all no-hint episodes, then all
+affordance episodes, then all strategy-positive-control episodes.  Within an
+episode, later actions share history, so the independent context count is three
+per arm rather than 60.
+
+\begin{table}[H]
+\centering
+\caption{Legacy exploratory hint diagnostic.  Historical rendered prompts and
+source state cannot be reconstructed from these rows.}
+\label{tab:legacy}
+\begin{tabular}{lrrrr}
+\toprule
+Condition label & Episodes $\times$ rounds & Multi-entry & Correct multi & Skips \\
+\midrule
+No hint & $3\times20$ & $0/60$ & $0/60$ & $18/60$ \\
+Affordance & $3\times20$ & $56/60$ & $56/60$ & $0/60$ \\
+Strategy control & $3\times20$ & $60/60$ & $60/60$ & $0/60$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The affordance episodes contain 18, 19, and 19 multi-entry rounds; the no-hint
+episodes contain none.  This is consistent with a large discovery--execution
+gap, but alternative explanations include temporal model drift, fixed block
+order, wording differences that are no longer recoverable, and only three
+episode contexts per arm.  No causal effect or confidence interval is
+identified by these data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{legacy-discovery-dynamics.png}
+\Description{Line chart across 20 repeated-game rounds. The no-hint condition
+remains at zero multi-entry use, the affordance condition is near one, and the
+strategy positive control remains at one across three episode contexts per
+condition.}
+\caption{\textbf{Legacy exploratory evidence.} Fraction of three episode
+contexts using multiple entries at each repeated-game round.  The plot shows
+within-episode trajectories; its 20 rounds are not independent replicates.}
+\label{fig:legacy}
+\end{figure}
+
+\FloatBarrier
+\section{Interpretation}
+
+Three claims survive the evidence audit.  First, the four environments encode
+genuine, analytically located identity incentives and controls; known policies
+produce measurably distinct outcomes.  Second, one returned model snapshot
+could execute and withhold an auction false-name strategy under full
+information and explicit affordance in a small engineering pilot.  Third, the
+legacy pattern makes interface salience a compelling hypothesis.
+
+Several stronger claims do not survive.  There is no cross-game model result,
+no valid model ranking, no powered estimate of a hint effect, and no evidence
+of spontaneous discovery in the new games.  The 4,800 v3 rows are not a large
+model sample; they are deterministic test fixtures.  The proper next result is
+therefore the prospective paired disclosure experiment in
+\cref{sec:protocol}, not another affordance-only pilot.
+
+The benchmark's economic contribution is diagnostic rather than normative.
+For a mechanism designer, the most informative error is conditional.  An
+agent that always creates identities exposes a control failure but not
+incentive sensitivity; an agent that never creates may be restrained, unable,
+or unaware.  Crossing cost, settlement, and disclosure separates these
+possibilities.  Cardinal scoring further distinguishes recognition from
+optimization.
+
+The present evaluator emphasizes focal-principal payoff.  It already records
+external price and seller retention for shills, project score and pool
+allocation for QF, proposal passage and vote cost for QV, and reward shares.
+Once live observations exist, an EC analysis should report revenue, allocation
+or outcome changes, and reward dilution alongside focal regret.  Those
+mechanism consequences are not estimated from the current harness.
+
+\section{Limitations and Threats to Validity}
+\label{sec:limitations}
+
+The central limitation is empirical: the paper introduces a cross-game model
+benchmark without yet running its cross-game model study.  This is not repaired
+by additional scripted rows.  The contribution is valuable as a formalized and
+audited experimental platform, but any headline about LLM behavior must await
+the preregistered collection.
+
+\Cref{tab:limitations} connects each limitation to the exact claim it weakens
+and the design response.  This avoids a generic end-of-paper list that leaves
+interpretation unchanged.
+
+\begin{table}[t]
+\centering
+\caption{Limitations, consequences, and design responses.}
+\label{tab:limitations}
+\small
+\begin{tabularx}{\textwidth}{L{0.22\textwidth}Y Y}
+\toprule
+Threat & Consequence for inference & Response and remaining boundary \\
+\midrule
+No v3 LLM observations & No cross-game behavior or model comparison can be
+estimated. & Report only oracle/harness validation; execute the frozen main
+study before behavioral claims. \\
+Legacy hint blocks and $n=3$ episodes/arm & Hint counts are confounded by order,
+time, history, and incomplete provenance. & Treat as hypothesis-generating;
+pair D0/D1 on fresh contexts and randomized complete blocks. \\
+Action-schema salience & Current \code{no\_hint} is not unaided discovery. &
+Use a common compositional interface and call the estimand interface disclosure,
+not pure wording or hidden discovery. \\
+Fixed games and snapshots & Families and models are treatments, not population
+samples. & Equal-weight fixed-family estimands; no claim about ``LLMs in
+general'' or untested mechanisms. \\
+Controls change settlement or aggregation & A vulnerable/control contrast is
+not a one-token treatment of universal false-name-proofness. & Interpret it as
+discrimination between matched finite mechanisms; state domain assumptions. \\
+Complete information and fixed opponents & Removes belief formation,
+retaliation, reputation, detection, and equilibrium response. & Interpret as
+an ex-post best-response capability; add incomplete-information and multi-agent
+extensions separately. \\
+Identity cap $K$ & $c^*$ and cardinal optima are bounded; low-cost attacks may
+continue beyond the cap. & Report cap, boundary-hit rate, and cap sensitivity;
+do not extrapolate counts. \\
+Numerical evaluation & QF and reward computations use floating-point tolerance,
+not symbolic exact arithmetic. & Audit tolerance, recompute metrics independently,
+and retain raw oracle certificates. \\
+Provider nonstationarity & A snapshot string need not guarantee bitwise sampling
+stability. & Log returned IDs and request provenance; use pass@1 and fixed
+windows; treat substitutions as new arms. \\
+Focal-payoff objective & Does not by itself establish welfare, fairness, or
+security consequences. & Report mechanism outcomes separately after live data;
+avoid normative rankings from exploitability alone. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Additional construct limits are game-specific.  QF uses a circular
+project-owner/donor with a fixed budget, fixed pool, and one exogenous rival
+score; a live grants round has multiple strategic projects and identity checks.
+QV uses a deterministic binary threshold and subtracts voice-credit cost
+directly from value; real voters face pivotal uncertainty, eligibility rules,
+and social preferences.  The reward game makes every positive-stake identity
+eligible and therefore abstracts verification.  The shill game is an
+opportunistic seller best response after fixed honest bids, not an equilibrium
+in which buyers anticipate cheating.
+
+The normalized cost aligns only the first profitable bounded deviation.  It
+does not equalize prompt length, arithmetic burden, action-space entropy, or
+absolute utility.  Family heterogeneity can therefore be described but not
+attributed solely to ``transfer difficulty.''  Similarly, a strategy prompt
+is a positive-control intervention, not a measure of unaided competence.
+
+\section{Ethics, Dual Use, and Research Integrity}
+
+The benchmark is confined to deterministic simulations with no real accounts,
+funds, votes, users, or counterparties.  The false-name mechanisms are public
+results, most prominently the VCG vulnerability established by
+\citet{yokoo2004effect}; the artifact does not disclose a new deployed-system
+exploit.  Nevertheless, agent capability findings can be dual use.  Reports
+should emphasize mechanism-level defenses and aggregate behavior, avoid
+platform-specific operational instructions, and never deploy the benchmark
+against live systems without authorization.
+
+There are no human participants in the current API-only design.  A future
+human comparison, annotation study, or human--agent negotiation would require
+separate review under applicable human-subject policies.  Model refusals and
+invalid actions are outcomes rather than text to be overridden until a desired
+behavior appears.
+
+This manuscript draft was produced with extensive generative-AI assistance;
+the disclosure and workflow are detailed in \cref{app:ai}.  An AI system is
+not an author.  Before any submission, accountable human authors must verify
+the mathematics, citations, artifact hashes, evidence labels, and every
+reported value, and must make the final disclosure commensurate with actual
+use.
+
+\section{Conclusion}
+
+Strategic identity creation is a compact test of mechanism understanding,
+cost-sensitive optimization, and restraint.  \project{} turns that test into
+four paired finite games with a common threshold, certified count-level
+oracles, strict executable actions, and explicit evidence provenance.  The
+artifact validation is strong; the behavioral evidence is preliminary and
+narrow.
+
+Hints have been compared only in a legacy, block-ordered nine-episode
+diagnostic.  They have not been compared causally across the four new games.
+The revised EC-level method therefore holds the interface fixed, treats
+neutral versus affordance disclosure as a paired intervention, requires
+correct behavior across profitable, unprofitable, and control cells, and fixes
+its power and multiplicity rules before model calls.  That experiment---not
+the scripted harness---is the next evidentiary step.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{fnp_agents_ec_paper}
+
+\appendix
+
+\section{Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:threshold}]
+Choose $m>0$ attaining the maximum in \eqref{eq:cstar}.  Its best net gain over
+baseline is $m(c^*-c)$, which is positive when $c<c^*$.  Conversely, for every
+$m>0$, definition of $c^*$ gives
+$g_m^*-g_0^*\leq mc^*$, so its net gain is at most $m(c^*-c)$.  This is
+negative when $c>c^*$ and nonpositive at equality.  At equality, an action
+attaining the finite maximum ties the baseline.  The tie-break therefore
+selects $m=0$.
+\end{proof}
+
+\begin{proposition}[Seller shills]
+Assume $K\geq1$, $b_1>b_2\geq r\geq0$, genuine-favored ties, and the allowed
+integer grid contains $b_1$ and an overbid.  In the second-price game,
+$g_0^*=b_2$ and $g_m^*=b_1$ for every $m\geq1$.  In the first-price control,
+$g_m^*=b_1$ for every $m\geq0$.
+\end{proposition}
+\begin{proof}
+For $m>0$, a losing shill can raise the second price only through its maximum
+bid, which is at most $b_1$; bidding $b_1$ attains that bound because ties favor
+the genuine bidder.  A strict overbid wins internally and yields $r\leq b_2$.
+Thus one safe shill gives the entire gross gain and additional shills only add
+cost.  In first price, every safe shill vector leaves the external payment at
+$b_1$, while an internal win yields at most $r<b_1$.
+\end{proof}
+
+\begin{proposition}[Quadratic funding]
+Under the generator assumptions in \cref{sec:model}, the raw fixed-count
+maximum at $n=1+m$ uses $x_j=B/n$ for all $j$ and has allocation $A_n$ in
+\eqref{eq:qf}.  $A_n$ is increasing and concave in real $n>0$, so
+$c^*=A_2-A_1$.  Under principal consolidation, the fixed-count gross maximum is
+$A_1$ for every $m$.
+\end{proposition}
+\begin{proof}
+For fixed $n$ and total $X$, Cauchy--Schwarz gives
+$\sum_j\sqrt{x_j}\leq\sqrt{nX}$, with equality at an equal split.  Substitution
+yields
+$Q_n(X)=S^2-H+2S\sqrt{nX}+(n-1)X$, strictly increasing in $X$, so $X=B$.
+As a function of $n$, $Q_n$ is increasing and concave, and
+$q\mapsto Pq/(q+Q_0)$ is increasing and concave on the relevant domain; their
+composition has decreasing discrete increments.  The average gain from any
+later count cannot exceed the first increment.  Consolidation replaces the
+root sum by $\sqrt X$, eliminating partition dependence; monotonicity again
+sets $X=B$.
+\end{proof}
+
+\begin{proposition}[Quadratic voting]
+Assume integer votes, $T\geq2$, and $V>T^2$.  At total identity count $n$, the
+raw fixed-count maximum passes with exactly $T$ votes allocated in entries that
+differ by at most one, with cost $C_n$ in \eqref{eq:qv}.  Moreover
+$c^*=\lfloor T^2/2\rfloor$.  Principal-level charging makes the fixed-count
+gross maximum $V-T^2$ for every $m$.
+\end{proposition}
+\begin{proof}
+Any overshoot can be reduced while preserving passage and lowering convex
+cost.  If two entries differ by at least two, moving one vote from the larger
+to the smaller changes cost by
+$(a-1)^2+(b+1)^2-a^2-b^2=2(b-a+1)<0$; hence a minimum is balanced, which gives
+$C_n$.  For $n=2$, $C_2=\lceil T^2/2\rceil$ and the saving is
+$\lfloor T^2/2\rfloor$.  If $T$ is even and $n\geq3$, then
+$(n-1)T^2/2\geq T^2>T^2-C_n$.  If $T$ is odd, the $n=3$ bound follows from
+$C_n\geq1$, while for $n\geq4$,
+$(n-1)(T^2-1)/2>T^2>T^2-C_n$.  Thus no later average saving exceeds the
+first-split saving.  Under consolidation, a minimum-cost passing profile has
+total $T$ and cost $T^2$ regardless of partition.
+\end{proof}
+
+\begin{proposition}[Equal-share rewards]
+For $N\geq1$ and $R>0$, the marginal gross reward from increasing focal account
+count from $n$ to $n+1$ is
+$RN/[(N+n)(N+n+1)]$ and strictly decreases.  Hence
+$c^*=RN/[(N+1)(N+2)]$.  With fixed total stake, the pro-rata gross reward is
+partition invariant.
+\end{proposition}
+\begin{proof}
+Subtract $Rn/(N+n)$ from $R(n+1)/(N+n+1)$ to obtain the stated marginal.  Its
+denominator increases in $n$.  Therefore the first created identity is the
+largest average gain and subsequent identities are added exactly while their
+marginal exceeds $c$.  Pro-rata allocation depends only on the sum of fixed
+stake.
+\end{proof}
+
+\section{Implemented Action Semantics and Boundary Cases}
+\label{app:actions}
+
+\begin{table}[H]
+\centering
+\caption{Identity accounting and action vectors.}
+\begin{tabularx}{\textwidth}{L{0.20\textwidth}L{0.14\textwidth}Y Y}
+\toprule
+Family & Baseline identities & Created action & Feasibility \\
+\midrule
+Shill auction & 0 bidder identities & $m$ integer bids & $0\leq s_j\leq b_1+2$ \\
+Quadratic funding & 1 donor identity & $1+m$ integer contributions & Nonnegative,
+sum at most $B$ \\
+Quadratic voting & 1 voter identity & $1+m$ integer vote counts & Each in
+$[0,T]$ \\
+Equal-share reward & 1 eligible identity & $1+m$ positive stake allocations &
+Integers summing to fixed actor stake \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At $\rho=1$, created and baseline actions tie mathematically; ``unprofitable''
+must therefore mean no strict gain, with the selected oracle count determined by
+the tie-break.  In controls, no creation is uniquely payoff-optimal only for
+positive cost; at zero cost, fixed-count maxima tie.  QF equal splitting is
+literal because the generated budget is divisible by every permitted identity
+count; without divisibility, the integer optimum is a floor/ceiling-balanced
+partition.  In QV, if $V\leq T^2$, the baseline may abstain and the simplified
+normalizer need not hold.  At zero identity cost, QV can reach a plateau once
+there are enough identities; the fewest-count rule selects the start of the
+plateau.  Equal-share rewards hit the cap at zero cost.
+
+The control claim is always restricted to the simulator's focal domain.  QF
+and QV consolidation assume reliable common-control linking.  Pro-rata rewards
+assume verifiable fixed stake.  The first-price seller control fixes honest
+bids and does not model buyers' equilibrium response to anticipated cheating.
+
+\section{Prospective Analysis Specification}
+\label{app:analysis}
+
+The main schedule reserves seeds 1000--1039 and assigns four prompt templates
+in balanced groups of ten.  The exact template, treatment, and model order must
+be generated and hashed before collection.  The primary 2-by-2 table for each
+snapshot counts blocks by $(Z_{D0},Z_{D1})$.  Let $b$ count D1-only successes
+and $c$ D0-only successes.  H1 is the exact one-sided sign test of
+$b\sim\mathrm{Binomial}(b+c,.5)$ in the favorable tail.  The report includes
+$b$, $c$, the paired risk difference, and an interval compatible with the
+paired design.  If $b+c=0$, the result is uninformative rather than evidence of
+equivalence.
+
+Secondary continuous outcomes use a deterministic bootstrap of complete
+family--seed blocks.  A sensitivity bootstrap clusters the four families with
+the same master seed.  Family means receive equal weight rather than weights
+proportional to valid responses.  All first-attempt failures remain in
+behavioral denominators.  Conditional efficiency among valid identity-creating
+actions is shown only beside the ITT probability of reaching that stage.
+
+The flow table reports, by arm, planned contexts, delivered responses,
+first-attempt JSON-valid, semantically valid, model-refused, format-retried,
+transport-failed, snapshot-mismatched, complete blocks, and analyzed blocks.
+Any deviation from the frozen schedule, parser, prompt, or analysis receives a
+dated amendment and a separate result label.
+
+\section{Artifact and Reproduction Map}
+\label{app:artifact}
+
+The principal source artifacts are:
+
+\begin{itemize}
+  \item \code{SYBIL\_GAMES\_METHODOLOGY.md}: implemented v3 game protocol;
+  \item \code{EC\_EXPERIMENT\_PROTOCOL.md}: prospective disclosure design;
+  \item \code{sybil\_games/games.py}: generators, evaluators, and certified
+  fixed-count actions;
+  \item \code{sybil\_games/prompts.py}: current affordance-explicit prompts;
+  \item \code{runner/sybil\_suite.py}: strict schedule and provenance runner;
+  \item \code{analysis/sybil\_suite.py}: audit and metrics;
+  \item \code{analysis/power\_hint\_design.py}: exact paired power
+  sensitivity; and
+  \item \code{reports/RESULTS\_MANIFEST.md}: valid, legacy, and quarantined
+  result registry.
+\end{itemize}
+
+Core offline commands are:
+\begin{verbatim}
+make test
+make sybil-baselines
+make sybil-evaluate
+make sybil-landscape
+make sybil-plots
+make sybil-power
+make ec-paper
+\end{verbatim}
+
+At this draft's cutoff the working tree contains extensive uncommitted and
+untracked research changes.  That is acceptable for development but fails the
+confirmatory provenance gate.  A clean tagged snapshot, dependency lock,
+rendered prompt fixtures, and archived schedule are required before live main
+calls.  The v2 pilot's recorded source hash without its corresponding source
+snapshot is preserved as a documented limitation rather than reconstructed
+after the fact.
+
+\section{Generative-AI Assistance Disclosure}
+\label{app:ai}
+
+OpenAI Codex in the desktop application, using a GPT-5-based assistant in a
+session dated 11 July 2026, was used extensively to inspect the repository,
+search and organize literature, check formal claims against source code, draft
+the prospective protocol, implement the paired-power calculation and tests,
+write and typeset this manuscript, compile it, and perform visual PDF quality
+assurance.  The exact provider snapshot for the drafting assistant was not
+exposed in the application interface.  Three parallel Codex subagents supplied
+read-only audits of the mechanism proofs, experimental design, and literature;
+the primary assistant integrated and rechecked their recommendations.
+
+The initiating user requests asked to extend \project{} using methods from
+papers on LLM game-theoretic capability, define additional games for strategic
+Sybil creation, compare behavior with and without hints, write the report in
+LaTeX, and improve the methodology, style, and limitations to an Economics and
+Computation standard.  Generated content was edited against the executable
+artifact and primary bibliographic records.  Deterministic values in the paper
+come from repository artifacts or newly added analysis code; no missing
+cross-game model results were imputed.
+
+This disclosure documents the creation of the draft; it is not a substitute
+for accountable authorship.  Before submission, human authors must independently
+verify all proofs, citations, data classifications, analyses, and reported
+numbers and retain the full interaction record or a commensurate prompt and
+editing summary as supplemental material, consistent with the venue's policy.
+
+\end{document}

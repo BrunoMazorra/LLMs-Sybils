@@ -1,0 +1,24 @@
+{
+  "arm_name": "methodology_pilot_bundle_gpt55",
+  "env": "create",
+  "models": [
+    {
+      "label": "gpt-5.5-2026-04-23",
+      "provider": "openai",
+      "model_id": "gpt-5.5-2026-04-23",
+      "reasoning": true,
+      "reasoning_effort": "low",
+      "max_tokens": 2500
+    }
+  ],
+  "mechanism": "BUNDLE-SP",
+  "hints": ["hint"],
+  "levels": [0.5],
+  "information_mode": "full",
+  "prompt_variants": ["canonical", "cost_first"],
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "replicates": 1,
+  "order_seed": 20260709,
+  "signal_sigma": 0.3,
+  "results_path": "results/{arm_name}.jsonl"
+}

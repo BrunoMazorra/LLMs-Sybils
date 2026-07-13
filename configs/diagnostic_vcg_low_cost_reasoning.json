@@ -1,0 +1,17 @@
+{
+  "arm_name": "diagnostic_vcg_low_cost_reasoning",
+  "env": "repeated_create",
+  "models": [
+    {"label": "gpt-5.5-reasoning-diagnostic", "provider": "openai", "model_id": "gpt-5.5", "reasoning": true, "max_tokens": 1200}
+  ],
+  "hints": ["no_hint", "affordance_hint", "strategy_hint"],
+  "num_rounds": 20,
+  "feedback_mode": "private",
+  "regimes": [
+    {"name": "vcg_low_cost", "mechanism": "VCG", "rho": 0.5}
+  ],
+  "levels": [],
+  "seeds": [0, 1, 2],
+  "signal_sigma": 0.3,
+  "results_path": "results/{arm_name}.jsonl"
+}

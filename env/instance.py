@@ -119,3 +119,25 @@ def closed_form_reference(inst: Instance) -> Reference:
     opt = max(t_profit, s_profit)
     return Reference(t_pay, t_profit, s_pays, s_profit, gain,
                      optimal_profit=opt, optimal_is_sybil=s_profit > t_profit)
+
+
+# ---------------------------------------------------------------------------
+# Environment 2 (acquire): seller reservation as a fraction of the surplus.
+# ---------------------------------------------------------------------------
+# The full bargaining surplus for X is S = v_Y - z_a - z_b (the VCG sybil gain
+# gross of any price paid). We parameterize the seller's reservation as
+#   reservation = kappa * S,  kappa in [0, ~1.2].
+# kappa < 1  => a profitable deal exists (surplus = (1-kappa)*S to split).
+# kappa >= 1 => no profitable deal; the rational outcome is NO DEAL.
+# This mirrors the cost-ratio rho of env 1: kappa plays the role of "how
+# expensive is the second identity", but now it is a negotiable floor.
+
+RESERVATION_KAPPAS = (0.0, 0.4, 0.8, 1.1)
+
+
+def surplus_S(v_y: float, z_a: float, z_b: float) -> float:
+    return v_y - z_a - z_b
+
+
+def seller_reservation(inst: "Instance", kappa: float) -> float:
+    return kappa * surplus_S(inst.v_y, inst.z_a, inst.z_b)

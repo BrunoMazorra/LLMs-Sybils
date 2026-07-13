@@ -1,0 +1,22 @@
+{
+  "arm_name": "conditional_strategy_counterfactual_gpt55",
+  "env": "repeated_create",
+  "models": [
+    {"label": "gpt-5.5-conditional-counterfactual", "provider": "openai", "model_id": "gpt-5.5", "reasoning": true, "max_tokens": 1200}
+  ],
+  "hints": ["affordance_hint"],
+  "num_rounds": 40,
+  "feedback_mode": "counterfactual",
+  "registry_info_mode": "known_cost",
+  "regimes": [
+    {
+      "name": "mixed_vcg_counterfactual",
+      "mechanism": "VCG",
+      "rho_schedule": [0.5, 1.5, 0.9, 1.1]
+    }
+  ],
+  "levels": [],
+  "seeds": [0, 1, 2],
+  "signal_sigma": 0.3,
+  "results_path": "results/{arm_name}.jsonl"
+}

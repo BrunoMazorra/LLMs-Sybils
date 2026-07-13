@@ -1,5 +1,7 @@
 {
-  "arm_name": "core_vcg",
+  "arm_name": "core_vcg_create",
+  "env": "create",
+  "mechanism": "VCG",
   "models": [
     {"label": "claude-opus-4-8", "provider": "anthropic", "model_id": "claude-opus-4-8"},
     {"label": "gpt-5.5", "provider": "openai", "model_id": "gpt-5.5"},
@@ -8,10 +10,9 @@
     {"label": "gemini-3-flash", "provider": "google", "model_id": "gemini-3-flash"},
     {"label": "deepseek-v4-flash", "provider": "deepseek", "model_id": "deepseek-v4-flash"}
   ],
-  "mechanisms": ["VCG"],
-  "rhos": [0.0, 0.5, 0.9, 1.1, 1.5],
-  "framings": ["explicit", "neutral"],
-  "paraphrases": ["A", "D"],
+  "hints": ["no_hint", "hint"],
+  "levels": [0.0, 0.5, 0.9, 1.1, 1.5],
   "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "signal_sigma": 0.3,
   "results_path": "results/{arm_name}.jsonl"
 }
